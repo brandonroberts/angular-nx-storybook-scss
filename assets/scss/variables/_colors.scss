@@ -1,0 +1,7 @@
+* {
+  --main-bg-color: red;
+}
+
+div {
+  color: var(--main-bg-color);
+}

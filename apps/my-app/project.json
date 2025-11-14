@@ -83,6 +83,59 @@
         "staticFilePath": "dist/apps/my-app/browser",
         "spa": true
       }
+    },
+    "storybook": {
+      "executor": "@analogjs/storybook-angular:start-storybook",
+      "options": {
+        "port": 4400,
+        "configDir": "apps/my-app/.storybook",
+        "compodoc": false,
+        "stylePreprocessorOptions": {
+          "loadPaths": ["assets/scss"]
+        }
+      },
+      "configurations": {
+        "ci": {
+          "quiet": true
+        }
+      }
+    },
+    "build-storybook": {
+      "executor": "@analogjs/storybook-angular:build-storybook",
+      "outputs": ["{options.outputDir}"],
+      "options": {
+        "outputDir": "dist/storybook/my-app",
+        "configDir": "apps/my-app/.storybook",
+        "compodoc": false,
+        "stylePreprocessorOptions": {
+          "loadPaths": ["assets/scss"]
+        }
+      },
+      "configurations": {
+        "ci": {
+          "quiet": true
+        }
+      }
+    },
+    "test-storybook": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "test-storybook -c apps/my-app/.storybook --url=http://localhost:4400"
+      }
+    },
+    "static-storybook": {
+      "executor": "@nx/web:file-server",
+      "dependsOn": ["build-storybook"],
+      "options": {
+        "buildTarget": "my-app:build-storybook",
+        "staticFilePath": "dist/storybook/my-app",
+        "spa": true
+      },
+      "configurations": {
+        "ci": {
+          "buildTarget": "my-app:build-storybook:ci"
+        }
+      }
     }
   }
 }
